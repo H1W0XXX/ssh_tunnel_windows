@@ -458,38 +458,48 @@
                                       SelectionChanged="TunnelList_SelectionChanged"
                                       MinHeight="360"
                                       Background="Transparent">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="Margin" Value="0,0,0,10" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
                                 <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="models:TunnelSession">
                                         <Border Style="{StaticResource AppSubCardBorderStyle}"
                                                 Padding="14"
-                                                Margin="0,0,0,10">
-                                            <Grid RowSpacing="8">
+                                                HorizontalAlignment="Stretch">
+                                            <Grid RowSpacing="8"
+                                                  ColumnSpacing="12">
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" MinWidth="0" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <StackPanel Spacing="5">
-                                                    <TextBlock Text="{Binding Title}"
+                                                <StackPanel Spacing="5"
+                                                            MinWidth="0">
+                                                    <TextBlock Text="{x:Bind Title, Mode=OneWay}"
                                                                FontWeight="SemiBold"
                                                                Foreground="{ThemeResource AppTextBrush}"
                                                                TextWrapping="WrapWholeWords" />
-                                                    <TextBlock Text="{Binding Route}"
+                                                    <TextBlock Text="{x:Bind Route, Mode=OneWay}"
                                                                FontFamily="Cascadia Mono, Consolas"
-                                                               Foreground="{ThemeResource AppSubtleTextBrush}" />
-                                                    <TextBlock Text="{Binding Warning}"
+                                                               Foreground="{ThemeResource AppSubtleTextBrush}"
+                                                               TextWrapping="WrapWholeWords" />
+                                                    <TextBlock Text="{x:Bind Warning, Mode=OneWay}"
                                                                Foreground="{ThemeResource AppAccentBrush}"
                                                                TextWrapping="WrapWholeWords" />
                                                     <StackPanel Orientation="Horizontal" Spacing="12">
-                                                        <TextBlock Text="{Binding Status}"
+                                                        <TextBlock Text="{x:Bind Status, Mode=OneWay}"
                                                                    Foreground="{ThemeResource AppAccentBrush}" />
-                                                        <TextBlock Text="{Binding StartedAtText}"
+                                                        <TextBlock Text="{x:Bind StartedAtText, Mode=OneWay}"
                                                                    Foreground="{ThemeResource AppSubtleTextBrush}" />
                                                     </StackPanel>
                                                 </StackPanel>
                                                 <Button Grid.Column="1"
-                                                        Tag="{Binding}"
+                                                        Tag="{x:Bind}"
                                                         Click="StopTunnelButton_Click"
-                                                        IsEnabled="{Binding CanStop}"
+                                                        IsEnabled="{x:Bind CanStop, Mode=OneWay}"
                                                         VerticalAlignment="Top">
                                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                                         <SymbolIcon Symbol="Cancel" />

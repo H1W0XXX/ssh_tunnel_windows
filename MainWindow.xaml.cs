@@ -30,7 +30,6 @@ public sealed partial class MainWindow : Window
         RootGrid.RequestedTheme = ElementTheme.Light;
         ThemeSwitch.IsOn = false;
         ConfigureTitleBar();
-        TunnelList.ItemsSource = _sessions;
 
         Closed += (_, _) => DisposeSessions();
 
@@ -84,7 +83,12 @@ public sealed partial class MainWindow : Window
             DefaultTarget = ""
         });
 
-        ModeCombo.ItemsSource = _modes;
+        ModeCombo.Items.Clear();
+        foreach (var mode in _modes)
+        {
+            ModeCombo.Items.Add(mode);
+        }
+
         ModeCombo.SelectedIndex = 0;
     }
 
@@ -99,7 +103,12 @@ public sealed partial class MainWindow : Window
             _hosts.Add(host);
         }
 
-        HostCombo.ItemsSource = _hosts;
+        HostCombo.Items.Clear();
+        foreach (var host in _hosts)
+        {
+            HostCombo.Items.Add(host);
+        }
+
         HostCombo.SelectedIndex = _hosts.Count > 0 ? 0 : -1;
 
         StatusText.Text = _hosts.Count > 0
@@ -184,6 +193,7 @@ public sealed partial class MainWindow : Window
                 session.AddLog($"警告：{warning}");
             }
             _sessions.Insert(0, session);
+            TunnelList.Items.Insert(0, session);
             TunnelList.SelectedItem = session;
             MainPivot.SelectedIndex = 1;
             RefreshTunnelSummary();

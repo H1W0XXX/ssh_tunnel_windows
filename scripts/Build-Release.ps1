@@ -14,6 +14,8 @@ $releaseDir = Join-Path $projectRoot "release"
 $stagingDir = Join-Path $projectRoot ".publish-staging"
 $expectedReleaseDir = Join-Path $projectRoot "release"
 $expectedStagingDir = Join-Path $projectRoot ".publish-staging"
+$satelliteResourceLanguages = @("zh-CN")
+$satelliteResourceLanguagesProperty = $satelliteResourceLanguages -join ";"
 
 function Assert-ExactPath {
     param(
@@ -58,6 +60,35 @@ function Test-FileUnlocked {
     }
 }
 
+function Clear-ObsoleteSatelliteResourceDirectories {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$ExpectedPath,
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string[]]$KeepLanguages
+    )
+
+    $resolved = (Resolve-Path -LiteralPath $Path).Path
+    Assert-ExactPath -Actual $resolved -Expected $ExpectedPath -Name $Name
+
+    foreach ($item in Get-ChildItem -LiteralPath $resolved -Directory -Force) {
+        if ((Split-Path -Parent $item.FullName) -ne $resolved) {
+            throw "Refusing to remove '$($item.FullName)' because it is not a direct child of '$resolved'."
+        }
+
+        if ($KeepLanguages -contains $item.Name) {
+            continue
+        }
+
+        $muiFiles = @(Get-ChildItem -LiteralPath $item.FullName -File -Filter "*.dll.mui" -ErrorAction Stop)
+        if ($muiFiles.Count -eq 0) {
+            continue
+        }
+
+        Remove-Item -LiteralPath $item.FullName -Recurse -Force -ErrorAction Stop
+    }
+}
+
 if (-not (Test-Path -LiteralPath $projectPath)) {
     throw "Project file not found: $projectPath"
 }
@@ -80,11 +111,11 @@ Clear-DirectoryContents -Path $stagingDir
     -c Release `
     -r win-x64 `
     --self-contained true `
-    -p:EnableNativeAot=false `
-    -p:PublishAot=false `
+    -p:EnableNativeAot=true `
+    -p:PublishAot=true `
     -p:WindowsAppSDKSelfContained=true `
-    -p:PublishSingleFile=true `
-    -p:IncludeNativeLibrariesForSelfExtract=true `
+    -p:PublishSingleFile=false `
+    -p:SatelliteResourceLanguages=$satelliteResourceLanguagesProperty `
     -p:DebugType=None `
     -p:DebugSymbols=false `
     -o $stagingDir `
@@ -101,8 +132,16 @@ if (-not (Test-Path -LiteralPath $sourceExe)) {
     throw "Published exe not found: $sourceExe"
 }
 
+Clear-ObsoleteSatelliteResourceDirectories -Path $stagingDir -ExpectedPath $expectedStagingDir -Name "staging directory" -KeepLanguages $satelliteResourceLanguages
 Test-FileUnlocked -Path $targetExe
-Copy-Item -LiteralPath $sourceExe -Destination $targetExe -Force -ErrorAction Stop
+Clear-ObsoleteSatelliteResourceDirectories -Path $releaseDir -ExpectedPath $expectedReleaseDir -Name "release directory" -KeepLanguages $satelliteResourceLanguages
+foreach ($item in Get-ChildItem -LiteralPath $stagingDir -Force) {
+    if ((Split-Path -Parent $item.FullName) -ne $stagingDir) {
+        throw "Refusing to copy '$($item.FullName)' because it is not a direct child of '$stagingDir'."
+    }
+
+    Copy-Item -LiteralPath $item.FullName -Destination $releaseDir -Recurse -Force -ErrorAction Stop
+}
 
 if (-not $KeepStaging) {
     Clear-DirectoryContents -Path $stagingDir
@@ -111,4 +150,4 @@ if (-not $KeepStaging) {
 
 Write-Host "Built release exe:"
 Write-Host $targetExe
-Write-Host "Release directory was preserved. Only SshTunnelProxy.exe was overwritten."
+Write-Host "Native AOT publish output was copied into the release directory."

@@ -12,12 +12,13 @@
         </Grid.RowDefinitions>
 
         <Border x:Name="TitleBarHost"
-                Padding="28,22"
+                Padding="32,24"
                 Background="{ThemeResource AppHeroBackgroundBrush}"
                 BorderBrush="{ThemeResource AppHeroBorderBrush}"
                 BorderThickness="0,0,0,1">
             <Grid ColumnSpacing="18"
-                  MaxWidth="1500">
+                  MaxWidth="1500"
+                  HorizontalAlignment="Stretch">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="360" />
                     <ColumnDefinition Width="Auto" />
@@ -48,10 +49,10 @@
                                   Toggled="ThemeSwitch_Toggled" />
                 </StackPanel>
                 <Border Grid.Column="2"
-                        Padding="12,8"
+                        Padding="18,12"
                         MinWidth="360"
                         MaxWidth="520"
-                        CornerRadius="8"
+                        CornerRadius="14"
                         Background="{ThemeResource AppHeroPanelBrush}"
                         BorderBrush="{ThemeResource AppHeroBorderBrush}"
                         BorderThickness="1">
@@ -66,7 +67,7 @@
 
         <Pivot x:Name="MainPivot"
                Grid.Row="1"
-               Padding="28,12,28,28">
+               Padding="32,14,32,32">
             <PivotItem Header="新建隧道">
                 <ScrollViewer>
                     <Grid RowSpacing="16"
@@ -81,8 +82,10 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
-                            <Grid RowSpacing="16">
+                        <Border Style="{StaticResource AppCardBorderStyle}"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10">
+                            <Grid RowSpacing="18">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
@@ -108,11 +111,7 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <Border CornerRadius="8"
-                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
-                                            BorderBrush="{ThemeResource AppBorderBrush}"
-                                            BorderThickness="1"
-                                            Padding="16">
+                                    <Border Style="{StaticResource AppSubCardBorderStyle}">
                                         <Grid RowSpacing="14">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
@@ -175,19 +174,16 @@
                                                     </StackPanel>
                                                 </Border>
                                             </Grid>
-                                            <TextBlock Grid.Row="3"
-                                                       FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
-                                                       Foreground="{ThemeResource AppSubtleTextBrush}"
-                                                       Text="方向：远端监听 -> 本地目标 (-R)&#x0a;远端监听地址：127.0.0.1:3888&#x0a;本地目标地址：127.0.0.1:2888" />
+                                            <Border Grid.Row="3"
+                                                    Style="{StaticResource AppCodeBlockBorderStyle}">
+                                                <TextBlock Style="{StaticResource AppCodeTextBlockStyle}"
+                                                           Text="方向：远端监听 -> 本地目标 (-R)&#x0a;远端监听地址：127.0.0.1:3888&#x0a;本地目标地址：127.0.0.1:2888" />
+                                            </Border>
                                         </Grid>
                                     </Border>
 
                                     <Border Grid.Column="1"
-                                            CornerRadius="8"
-                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
-                                            BorderBrush="{ThemeResource AppBorderBrush}"
-                                            BorderThickness="1"
-                                            Padding="16">
+                                            Style="{StaticResource AppSubCardBorderStyle}">
                                         <Grid RowSpacing="14">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
@@ -250,17 +246,21 @@
                                                     </StackPanel>
                                                 </Border>
                                             </Grid>
-                                            <TextBlock Grid.Row="3"
-                                                       FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
-                                                       Foreground="{ThemeResource AppSubtleTextBrush}"
-                                                       Text="方向：本地监听 -> 远端目标 (-L)&#x0a;本地监听地址：127.0.0.1:2888&#x0a;远端目标地址：127.0.0.1:3888" />
+                                            <Border Grid.Row="3"
+                                                    Style="{StaticResource AppCodeBlockBorderStyle}">
+                                                <TextBlock Style="{StaticResource AppCodeTextBlockStyle}"
+                                                           Text="方向：本地监听 -> 远端目标 (-L)&#x0a;本地监听地址：127.0.0.1:2888&#x0a;远端目标地址：127.0.0.1:3888" />
+                                            </Border>
                                         </Grid>
                                     </Border>
                                 </Grid>
                             </Grid>
                         </Border>
 
-                        <Border Grid.Row="1" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
+                        <Border Grid.Row="1"
+                                Style="{StaticResource AppCardBorderStyle}"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10">
                             <Grid RowSpacing="18">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -301,11 +301,8 @@
                                         </ComboBox.ItemTemplate>
                                     </ComboBox>
                                     <Border Grid.Column="1"
-                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
-                                            BorderBrush="{ThemeResource AppBorderBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="8"
-                                            Padding="14,12"
+                                            Style="{StaticResource AppSubCardBorderStyle}"
+                                            Padding="16,14"
                                             VerticalAlignment="Bottom">
                                         <TextBlock x:Name="ModeHintText"
                                                    Foreground="{ThemeResource AppSubtleTextBrush}"
@@ -315,7 +312,10 @@
                             </Grid>
                         </Border>
 
-                        <Border Grid.Row="2" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
+                        <Border Grid.Row="2"
+                                Style="{StaticResource AppCardBorderStyle}"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10">
                             <Grid RowSpacing="16">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -380,7 +380,12 @@
                             </Grid>
                         </Border>
 
-                        <Border Grid.Row="3" CornerRadius="8" Background="{ThemeResource AppCommandBackgroundBrush}" BorderBrush="{ThemeResource AppHeroBorderBrush}" BorderThickness="1" Padding="18">
+                        <Border Grid.Row="3"
+                                Style="{StaticResource AppCardBorderStyle}"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10"
+                                Background="{ThemeResource AppCommandBackgroundBrush}"
+                                BorderBrush="{ThemeResource AppHeroBorderBrush}">
                             <Grid RowSpacing="12">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -392,6 +397,7 @@
                                          IsReadOnly="True"
                                          TextWrapping="Wrap"
                                          MinHeight="76"
+                                         FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
                                          Background="{ThemeResource AppCommandTextBoxBrush}"
                                          Foreground="{ThemeResource AppTextBrush}"
                                          BorderBrush="{ThemeResource AppHeroBorderBrush}" />
@@ -412,7 +418,9 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="18">
+                    <Border Style="{StaticResource AppCardBorderStyle}"
+                            Shadow="{StaticResource AppCardShadow}"
+                            Translation="0,0,10">
                         <Grid ColumnSpacing="16">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -442,18 +450,18 @@
                             <ColumnDefinition Width="1.35*" />
                         </Grid.ColumnDefinitions>
 
-                        <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="14">
+                        <Border Style="{StaticResource AppCardBorderStyle}"
+                                Padding="16"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10">
                             <ListView x:Name="TunnelList"
                                       SelectionChanged="TunnelList_SelectionChanged"
                                       MinHeight="360"
                                       Background="Transparent">
                                 <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="models:TunnelSession">
-                                        <Border CornerRadius="8"
-                                                Background="{ThemeResource AppCardAltBackgroundBrush}"
-                                                BorderBrush="{ThemeResource AppBorderBrush}"
-                                                BorderThickness="1"
-                                                Padding="12"
+                                        <Border Style="{StaticResource AppSubCardBorderStyle}"
+                                                Padding="14"
                                                 Margin="0,0,0,10">
                                             <Grid RowSpacing="8">
                                                 <Grid.ColumnDefinitions>
@@ -495,7 +503,10 @@
                             </ListView>
                         </Border>
 
-                        <Border Grid.Column="1" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="18">
+                        <Border Grid.Column="1"
+                                Style="{StaticResource AppCardBorderStyle}"
+                                Shadow="{StaticResource AppCardShadow}"
+                                Translation="0,0,10">
                             <Grid RowSpacing="12">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -512,6 +523,7 @@
                                          IsReadOnly="True"
                                          TextWrapping="Wrap"
                                          MinHeight="64"
+                                         FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
                                          Background="{ThemeResource AppCommandTextBoxBrush}"
                                          BorderBrush="{ThemeResource AppBorderBrush}" />
                                 <TextBox x:Name="SelectedTunnelLogBox"
@@ -519,6 +531,7 @@
                                          IsReadOnly="True"
                                          TextWrapping="Wrap"
                                          MinHeight="260"
+                                         FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
                                          Background="{ThemeResource AppLogBackgroundBrush}"
                                          BorderBrush="{ThemeResource AppBorderBrush}"
                                          Text="暂无日志。" />

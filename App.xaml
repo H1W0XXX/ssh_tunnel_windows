@@ -10,44 +10,52 @@
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <SolidColorBrush x:Key="AppPageBackgroundBrush" Color="#F5F8FB" />
-                    <SolidColorBrush x:Key="AppHeroBackgroundBrush" Color="#FBFDFF" />
-                    <SolidColorBrush x:Key="AppHeroPanelBrush" Color="#EEF6FD" />
-                    <SolidColorBrush x:Key="AppHeroBorderBrush" Color="#D3E3F0" />
+                    <SolidColorBrush x:Key="AppPageBackgroundBrush" Color="#F3F7FB" />
+                    <SolidColorBrush x:Key="AppHeroBackgroundBrush" Color="#FCFEFF" />
+                    <SolidColorBrush x:Key="AppHeroPanelBrush" Color="#EBF5FF" />
+                    <SolidColorBrush x:Key="AppHeroBorderBrush" Color="#CCE0F2" />
                     <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="AppCardAltBackgroundBrush" Color="#F6FAFE" />
+                    <SolidColorBrush x:Key="AppCardAltBackgroundBrush" Color="#F8FBFF" />
                     <SolidColorBrush x:Key="AppCommandBackgroundBrush" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="AppCommandTextBoxBrush" Color="#F7FAFD" />
-                    <SolidColorBrush x:Key="AppTextBrush" Color="#152231" />
-                    <SolidColorBrush x:Key="AppSubtleTextBrush" Color="#5D6F82" />
-                    <SolidColorBrush x:Key="AppHeroTextBrush" Color="#132130" />
-                    <SolidColorBrush x:Key="AppHeroSubtleTextBrush" Color="#63778B" />
-                    <SolidColorBrush x:Key="AppAccentBrush" Color="#1769B5" />
-                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#E8F3FC" />
-                    <SolidColorBrush x:Key="AppBorderBrush" Color="#D7E2EC" />
+                    <SolidColorBrush x:Key="AppCommandTextBoxBrush" Color="#F6FAFE" />
+                    <SolidColorBrush x:Key="AppCodeBackgroundBrush" Color="#F1F6FC" />
+                    <SolidColorBrush x:Key="AppCodeBorderBrush" Color="#D8E7F5" />
+                    <SolidColorBrush x:Key="AppCodeTextBrush" Color="#33506A" />
+                    <SolidColorBrush x:Key="AppTextBrush" Color="#142231" />
+                    <SolidColorBrush x:Key="AppSubtleTextBrush" Color="#5C7085" />
+                    <SolidColorBrush x:Key="AppHeroTextBrush" Color="#111F2E" />
+                    <SolidColorBrush x:Key="AppHeroSubtleTextBrush" Color="#647A90" />
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#0F6CBD" />
+                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#E7F3FF" />
+                    <SolidColorBrush x:Key="AppBorderBrush" Color="#D5E2EE" />
                     <SolidColorBrush x:Key="AppFieldBackgroundBrush" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="AppLogBackgroundBrush" Color="#F6F9FC" />
+                    <SolidColorBrush x:Key="AppLogBackgroundBrush" Color="#F4F8FC" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="AppPageBackgroundBrush" Color="#0D141B" />
-                    <SolidColorBrush x:Key="AppHeroBackgroundBrush" Color="#071017" />
-                    <SolidColorBrush x:Key="AppHeroPanelBrush" Color="#132333" />
-                    <SolidColorBrush x:Key="AppHeroBorderBrush" Color="#31506A" />
-                    <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#121D27" />
-                    <SolidColorBrush x:Key="AppCardAltBackgroundBrush" Color="#182633" />
-                    <SolidColorBrush x:Key="AppCommandBackgroundBrush" Color="#071017" />
-                    <SolidColorBrush x:Key="AppCommandTextBoxBrush" Color="#101A24" />
-                    <SolidColorBrush x:Key="AppTextBrush" Color="#E8F0F8" />
-                    <SolidColorBrush x:Key="AppSubtleTextBrush" Color="#98AFC4" />
+                    <SolidColorBrush x:Key="AppPageBackgroundBrush" Color="#0B1118" />
+                    <SolidColorBrush x:Key="AppHeroBackgroundBrush" Color="#0D151E" />
+                    <SolidColorBrush x:Key="AppHeroPanelBrush" Color="#14283A" />
+                    <SolidColorBrush x:Key="AppHeroBorderBrush" Color="#29445D" />
+                    <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#111C27" />
+                    <SolidColorBrush x:Key="AppCardAltBackgroundBrush" Color="#162638" />
+                    <SolidColorBrush x:Key="AppCommandBackgroundBrush" Color="#101A24" />
+                    <SolidColorBrush x:Key="AppCommandTextBoxBrush" Color="#0D1721" />
+                    <SolidColorBrush x:Key="AppCodeBackgroundBrush" Color="#0B1620" />
+                    <SolidColorBrush x:Key="AppCodeBorderBrush" Color="#263F57" />
+                    <SolidColorBrush x:Key="AppCodeTextBrush" Color="#C7DEF3" />
+                    <SolidColorBrush x:Key="AppTextBrush" Color="#E9F1FA" />
+                    <SolidColorBrush x:Key="AppSubtleTextBrush" Color="#9DB2C7" />
                     <SolidColorBrush x:Key="AppHeroTextBrush" Color="#F4F9FF" />
-                    <SolidColorBrush x:Key="AppHeroSubtleTextBrush" Color="#AFC6DB" />
-                    <SolidColorBrush x:Key="AppAccentBrush" Color="#78B7FF" />
-                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#17324A" />
-                    <SolidColorBrush x:Key="AppBorderBrush" Color="#2B3D4E" />
-                    <SolidColorBrush x:Key="AppFieldBackgroundBrush" Color="#0F1923" />
-                    <SolidColorBrush x:Key="AppLogBackgroundBrush" Color="#0F1923" />
+                    <SolidColorBrush x:Key="AppHeroSubtleTextBrush" Color="#B2C8DD" />
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#76B9FF" />
+                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#123354" />
+                    <SolidColorBrush x:Key="AppBorderBrush" Color="#2A3E52" />
+                    <SolidColorBrush x:Key="AppFieldBackgroundBrush" Color="#0F1A25" />
+                    <SolidColorBrush x:Key="AppLogBackgroundBrush" Color="#0B151E" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
+
+            <ThemeShadow x:Key="AppCardShadow" />
 
             <Style TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
@@ -62,7 +70,7 @@
 
             <Style TargetType="TextBox">
                 <Setter Property="CornerRadius" Value="8" />
-                <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Microsoft YaHei UI" />
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
                 <Setter Property="Background" Value="{ThemeResource AppFieldBackgroundBrush}" />
                 <Setter Property="Foreground" Value="{ThemeResource AppTextBrush}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource AppBorderBrush}" />
@@ -74,6 +82,37 @@
                 <Setter Property="Background" Value="{ThemeResource AppFieldBackgroundBrush}" />
                 <Setter Property="Foreground" Value="{ThemeResource AppTextBrush}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource AppBorderBrush}" />
+            </Style>
+
+            <Style x:Key="AppCardBorderStyle" TargetType="Border">
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Background" Value="{ThemeResource AppCardBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AppBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="24" />
+            </Style>
+
+            <Style x:Key="AppSubCardBorderStyle" TargetType="Border">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Background" Value="{ThemeResource AppCardAltBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AppBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+
+            <Style x:Key="AppCodeBlockBorderStyle" TargetType="Border">
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Background" Value="{ThemeResource AppCodeBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AppCodeBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="14,12" />
+            </Style>
+
+            <Style x:Key="AppCodeTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Microsoft YaHei UI" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="LineHeight" Value="20" />
+                <Setter Property="Foreground" Value="{ThemeResource AppCodeTextBrush}" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,0 +1,532 @@
+<Window
+    x:Class="SshTunnelProxy.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:SshTunnelProxy.Models"
+    Title="SSH 隧道代理">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource AppPageBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="TitleBarHost"
+                Padding="28,22"
+                Background="{ThemeResource AppHeroBackgroundBrush}"
+                BorderBrush="{ThemeResource AppHeroBorderBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid ColumnSpacing="18"
+                  MaxWidth="1500">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="360" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="8"
+                            MaxWidth="680">
+                    <TextBlock Text="SSH 隧道代理"
+                               FontSize="30"
+                               FontWeight="SemiBold"
+                               TextWrapping="NoWrap"
+                               Foreground="{ThemeResource AppHeroTextBrush}" />
+                    <TextBlock Text="本地监听、远端监听、SOCKS5 动态代理，一条 OpenSSH 命令完成。"
+                               MaxWidth="620"
+                               Foreground="{ThemeResource AppHeroSubtleTextBrush}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1"
+                            Spacing="6"
+                            MinWidth="120"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="深色模式"
+                               Foreground="{ThemeResource AppHeroSubtleTextBrush}"
+                               FontSize="13" />
+                    <ToggleSwitch x:Name="ThemeSwitch"
+                                  OnContent="开"
+                                  OffContent="关"
+                                  Foreground="{ThemeResource AppHeroTextBrush}"
+                                  Toggled="ThemeSwitch_Toggled" />
+                </StackPanel>
+                <Border Grid.Column="2"
+                        Padding="12,8"
+                        MinWidth="360"
+                        MaxWidth="520"
+                        CornerRadius="8"
+                        Background="{ThemeResource AppHeroPanelBrush}"
+                        BorderBrush="{ThemeResource AppHeroBorderBrush}"
+                        BorderThickness="1">
+                    <TextBlock x:Name="SshVersionText"
+                               Text="OpenSSH 检查中..."
+                               TextTrimming="CharacterEllipsis"
+                               TextWrapping="NoWrap"
+                               Foreground="{ThemeResource AppHeroTextBrush}" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Pivot x:Name="MainPivot"
+               Grid.Row="1"
+               Padding="28,12,28,28">
+            <PivotItem Header="新建隧道">
+                <ScrollViewer>
+                    <Grid RowSpacing="16"
+                          MinWidth="780"
+                          MaxWidth="1120"
+                          HorizontalAlignment="Left"
+                          Padding="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
+                            <Grid RowSpacing="16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="常见例子"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource AppTextBrush}" />
+                                        <TextBlock Text="直接按你的两个场景写好了，也能一键套用到下方表单"
+                                                   Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="1" ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border CornerRadius="8"
+                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
+                                            BorderBrush="{ThemeResource AppBorderBrush}"
+                                            BorderThickness="1"
+                                            Padding="16">
+                                        <Grid RowSpacing="14">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="远端访问你本机的 `python -m http.server 2888`"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{ThemeResource AppTextBrush}" />
+                                                <Button Grid.Column="1"
+                                                        Click="RemoteExampleButton_Click"
+                                                        Background="{ThemeResource AppAccentSoftBrush}"
+                                                        Foreground="{ThemeResource AppAccentBrush}">
+                                                    <TextBlock Text="套用到表单" />
+                                                </Button>
+                                            </Grid>
+                                            <TextBlock Grid.Row="1"
+                                                       Text="你本机先启动 `python -m http.server 2888`，然后让远端机器通过 SSH 访问它。"
+                                                       Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                            <Grid Grid.Row="2" ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border CornerRadius="8"
+                                                        Padding="12"
+                                                        Background="{ThemeResource AppFieldBackgroundBrush}"
+                                                        BorderBrush="{ThemeResource AppBorderBrush}"
+                                                        BorderThickness="1">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="远端机器" Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                        <TextBlock Text="监听 127.0.0.1:3888"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{ThemeResource AppTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="SSH -R ->"
+                                                           VerticalAlignment="Center"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{ThemeResource AppAccentBrush}" />
+                                                <Border Grid.Column="2"
+                                                        CornerRadius="8"
+                                                        Padding="12"
+                                                        Background="{ThemeResource AppCommandTextBoxBrush}"
+                                                        BorderBrush="{ThemeResource AppBorderBrush}"
+                                                        BorderThickness="1">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="本机" Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                        <TextBlock Text="目标 127.0.0.1:2888"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{ThemeResource AppTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Grid.Row="3"
+                                                       FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
+                                                       Foreground="{ThemeResource AppSubtleTextBrush}"
+                                                       Text="方向：远端监听 -> 本地目标 (-R)&#x0a;远端监听地址：127.0.0.1:3888&#x0a;本地目标地址：127.0.0.1:2888" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Border Grid.Column="1"
+                                            CornerRadius="8"
+                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
+                                            BorderBrush="{ThemeResource AppBorderBrush}"
+                                            BorderThickness="1"
+                                            Padding="16">
+                                        <Grid RowSpacing="14">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="本机访问远端的 `python3 -m http.server 3888`"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{ThemeResource AppTextBrush}" />
+                                                <Button Grid.Column="1"
+                                                        Click="LocalExampleButton_Click"
+                                                        Background="{ThemeResource AppAccentSoftBrush}"
+                                                        Foreground="{ThemeResource AppAccentBrush}">
+                                                    <TextBlock Text="套用到表单" />
+                                                </Button>
+                                            </Grid>
+                                            <TextBlock Grid.Row="1"
+                                                       Text="远端先启动 `python3 -m http.server 3888`，然后你本机通过 SSH 访问它。"
+                                                       Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                            <Grid Grid.Row="2" ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border CornerRadius="8"
+                                                        Padding="12"
+                                                        Background="{ThemeResource AppCommandTextBoxBrush}"
+                                                        BorderBrush="{ThemeResource AppBorderBrush}"
+                                                        BorderThickness="1">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="本机" Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                        <TextBlock Text="监听 127.0.0.1:2888"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{ThemeResource AppTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="SSH -L ->"
+                                                           VerticalAlignment="Center"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{ThemeResource AppAccentBrush}" />
+                                                <Border Grid.Column="2"
+                                                        CornerRadius="8"
+                                                        Padding="12"
+                                                        Background="{ThemeResource AppFieldBackgroundBrush}"
+                                                        BorderBrush="{ThemeResource AppBorderBrush}"
+                                                        BorderThickness="1">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="远端机器" Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                        <TextBlock Text="目标 127.0.0.1:3888"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{ThemeResource AppTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Grid.Row="3"
+                                                       FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
+                                                       Foreground="{ThemeResource AppSubtleTextBrush}"
+                                                       Text="方向：本地监听 -> 远端目标 (-L)&#x0a;本地监听地址：127.0.0.1:2888&#x0a;远端目标地址：127.0.0.1:3888" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
+                            <Grid RowSpacing="18">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="380" />
+                                        <ColumnDefinition Width="*" MaxWidth="640" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="HostCombo"
+                                              Header="主机"
+                                              SelectionChanged="HostCombo_SelectionChanged">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="models:HostConfig">
+                                                <TextBlock Text="{x:Bind DisplayName, Mode=OneTime}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <TextBox x:Name="ConfigPathBox"
+                                             Grid.Column="1"
+                                             Header="YAML 配置"
+                                             IsReadOnly="True" />
+                                </Grid>
+
+                                <Grid Grid.Row="1" ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="300" />
+                                        <ColumnDefinition Width="*" MaxWidth="640" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="ModeCombo"
+                                              Header="方向"
+                                              SelectionChanged="ModeCombo_SelectionChanged">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="models:ForwardModeOption">
+                                                <TextBlock Text="{x:Bind Title, Mode=OneTime}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <Border Grid.Column="1"
+                                            Background="{ThemeResource AppCardAltBackgroundBrush}"
+                                            BorderBrush="{ThemeResource AppBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="14,12"
+                                            VerticalAlignment="Bottom">
+                                        <TextBlock x:Name="ModeHintText"
+                                                   Foreground="{ThemeResource AppSubtleTextBrush}"
+                                                   Text="本机访问远端的 `python3 -m http.server 3888`：远端先启动 `python3 -m http.server 3888`，然后你本机通过 SSH 访问它。你这台电脑监听 listenAddr，流量再转到远端机器的 targetAddr。" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="2" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="20">
+                            <Grid RowSpacing="16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" MaxWidth="540" />
+                                        <ColumnDefinition Width="*" MaxWidth="540" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ListenAddrBox"
+                                             Header="本地监听地址"
+                                             Text="127.0.0.1:2888"
+                                             TextChanged="Input_TextChanged" />
+                                    <TextBox x:Name="TargetAddrBox"
+                                             Grid.Column="1"
+                                             Header="远端目标地址"
+                                             Text="127.0.0.1:3888"
+                                             TextChanged="Input_TextChanged" />
+                                </Grid>
+
+                                <InfoBar x:Name="WarningBar"
+                                         Grid.Row="1"
+                                         IsOpen="False"
+                                         Severity="Warning"
+                                         Title="注意"
+                                         Message="" />
+
+                                <Grid Grid.Row="2" ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button x:Name="StartButton" Click="StartButton_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <SymbolIcon Symbol="Play" />
+                                            <TextBlock Text="一键启动" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button x:Name="CopyButton"
+                                            Grid.Column="1"
+                                            Click="CopyButton_Click"
+                                            Background="{ThemeResource AppAccentSoftBrush}"
+                                            Foreground="{ThemeResource AppAccentBrush}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <SymbolIcon Symbol="Copy" />
+                                            <TextBlock Text="复制命令" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <TextBlock x:Name="StatusText"
+                                               Grid.Column="2"
+                                               VerticalAlignment="Center"
+                                               Foreground="{ThemeResource AppSubtleTextBrush}"
+                                               Text="支持本地映射到远端，也支持远端映射到本地。" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="3" CornerRadius="8" Background="{ThemeResource AppCommandBackgroundBrush}" BorderBrush="{ThemeResource AppHeroBorderBrush}" BorderThickness="1" Padding="18">
+                            <Grid RowSpacing="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="命令预览" Foreground="{ThemeResource AppTextBrush}" FontSize="16" FontWeight="SemiBold" />
+                                <TextBox x:Name="CommandPreviewBox"
+                                         Grid.Row="1"
+                                         IsReadOnly="True"
+                                         TextWrapping="Wrap"
+                                         MinHeight="76"
+                                         Background="{ThemeResource AppCommandTextBoxBrush}"
+                                         Foreground="{ThemeResource AppTextBrush}"
+                                         BorderBrush="{ThemeResource AppHeroBorderBrush}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </PivotItem>
+
+            <PivotItem Header="隧道状态">
+                <Grid RowSpacing="16"
+                      MinWidth="780"
+                      MaxWidth="1120"
+                      HorizontalAlignment="Left"
+                      Padding="0,8,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="18">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="隧道状态" FontSize="18" FontWeight="SemiBold" Foreground="{ThemeResource AppTextBrush}" />
+                                <TextBlock x:Name="TunnelSummaryText"
+                                           Text="当前还没有活动隧道。你可以在上面新建本地映射到远端，或者远端映射到本地。"
+                                           Foreground="{ThemeResource AppSubtleTextBrush}" />
+                            </StackPanel>
+                            <Button x:Name="StopAllButton"
+                                    Grid.Column="1"
+                                    Click="StopAllButton_Click"
+                                    IsEnabled="False">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <SymbolIcon Symbol="Cancel" />
+                                    <TextBlock Text="停止全部" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.05*" />
+                            <ColumnDefinition Width="1.35*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="14">
+                            <ListView x:Name="TunnelList"
+                                      SelectionChanged="TunnelList_SelectionChanged"
+                                      MinHeight="360"
+                                      Background="Transparent">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:TunnelSession">
+                                        <Border CornerRadius="8"
+                                                Background="{ThemeResource AppCardAltBackgroundBrush}"
+                                                BorderBrush="{ThemeResource AppBorderBrush}"
+                                                BorderThickness="1"
+                                                Padding="12"
+                                                Margin="0,0,0,10">
+                                            <Grid RowSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="5">
+                                                    <TextBlock Text="{Binding Title}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{ThemeResource AppTextBrush}"
+                                                               TextWrapping="WrapWholeWords" />
+                                                    <TextBlock Text="{Binding Route}"
+                                                               FontFamily="Cascadia Mono, Consolas"
+                                                               Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                    <TextBlock Text="{Binding Warning}"
+                                                               Foreground="{ThemeResource AppAccentBrush}"
+                                                               TextWrapping="WrapWholeWords" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                                        <TextBlock Text="{Binding Status}"
+                                                                   Foreground="{ThemeResource AppAccentBrush}" />
+                                                        <TextBlock Text="{Binding StartedAtText}"
+                                                                   Foreground="{ThemeResource AppSubtleTextBrush}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                                <Button Grid.Column="1"
+                                                        Tag="{Binding}"
+                                                        Click="StopTunnelButton_Click"
+                                                        IsEnabled="{Binding CanStop}"
+                                                        VerticalAlignment="Top">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <SymbolIcon Symbol="Cancel" />
+                                                        <TextBlock Text="关闭" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Border>
+
+                        <Border Grid.Column="1" CornerRadius="8" Background="{ThemeResource AppCardBackgroundBrush}" BorderBrush="{ThemeResource AppBorderBrush}" BorderThickness="1" Padding="18">
+                            <Grid RowSpacing="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="SelectedTunnelTitleText"
+                                           Text="选中一个隧道查看日志"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="{ThemeResource AppTextBrush}" />
+                                <TextBox x:Name="SelectedTunnelCommandBox"
+                                         Grid.Row="1"
+                                         IsReadOnly="True"
+                                         TextWrapping="Wrap"
+                                         MinHeight="64"
+                                         Background="{ThemeResource AppCommandTextBoxBrush}"
+                                         BorderBrush="{ThemeResource AppBorderBrush}" />
+                                <TextBox x:Name="SelectedTunnelLogBox"
+                                         Grid.Row="2"
+                                         IsReadOnly="True"
+                                         TextWrapping="Wrap"
+                                         MinHeight="260"
+                                         Background="{ThemeResource AppLogBackgroundBrush}"
+                                         BorderBrush="{ThemeResource AppBorderBrush}"
+                                         Text="暂无日志。" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Window>
